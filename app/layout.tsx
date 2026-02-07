@@ -1,9 +1,10 @@
 import React from "react"
 import type { Metadata, Viewport } from "next"
-import { DM_Sans, DM_Serif_Display } from "next/font/google"
+import { DM_Sans, DM_Serif_Display, Cairo } from "next/font/google"
 
 import "./globals.css"
 import { storeConfig } from "@/lib/store-config"
+import { LanguageProvider } from "@/lib/language-context"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
@@ -14,13 +15,14 @@ const dmSerif = DM_Serif_Display({
   subsets: ["latin"],
   variable: "--font-dm-serif",
 })
+const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" })
 
 export const metadata: Metadata = {
   title: {
-    default: `${storeConfig.name} - ${storeConfig.tagline}`,
-    template: `%s | ${storeConfig.name}`,
+    default: `${storeConfig.name.ar} | ${storeConfig.name.en}`,
+    template: `%s | ${storeConfig.name.ar}`,
   },
-  description: storeConfig.description,
+  description: storeConfig.description.ar,
 }
 
 export const viewport: Viewport = {
@@ -35,12 +37,18 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${dmSerif.variable}`}>
+    <html
+      lang="ar"
+      dir="rtl"
+      className={`${dmSans.variable} ${dmSerif.variable} ${cairo.variable}`}
+    >
       <body className="font-sans antialiased">
-        <SiteHeader />
-        <main>{children}</main>
-        <SiteFooter />
-        <WhatsAppButton />
+        <LanguageProvider>
+          <SiteHeader />
+          <main>{children}</main>
+          <SiteFooter />
+          <WhatsAppButton />
+        </LanguageProvider>
       </body>
     </html>
   )

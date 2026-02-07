@@ -1,7 +1,18 @@
+"use client"
+
 import Link from "next/link"
-import { storeConfig } from "@/lib/store-config"
+import { storeConfig, t } from "@/lib/store-config"
+import { useLanguage } from "@/lib/language-context"
 
 export function SiteFooter() {
+  const { locale } = useLanguage()
+
+  const navLinks = [
+    { href: "/", label: t(storeConfig.ui.home, locale) },
+    { href: "/products", label: t(storeConfig.ui.products, locale) },
+    { href: "/contact", label: t(storeConfig.ui.contact, locale) },
+  ]
+
   return (
     <footer className="border-t border-border bg-foreground text-primary-foreground">
       <div className="mx-auto max-w-6xl px-4 py-12 md:px-6">
@@ -11,46 +22,49 @@ export function SiteFooter() {
             <Link href="/" className="flex items-center gap-2">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
                 <span className="text-sm font-bold text-primary-foreground">
-                  {storeConfig.name.charAt(0)}
+                  {t(storeConfig.name, locale).charAt(0)}
                 </span>
               </div>
               <span className="font-serif text-xl">
-                {storeConfig.name}
+                {t(storeConfig.name, locale)}
               </span>
             </Link>
             <p className="mt-3 text-sm leading-relaxed opacity-70">
-              {storeConfig.shortDescription}
+              {t(storeConfig.shortDescription, locale)}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
             <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider opacity-60">
-              Quick Links
+              {t(storeConfig.ui.quickLinks, locale)}
             </h3>
             <nav className="flex flex-col gap-2" aria-label="Footer navigation">
-              <Link href="/" className="text-sm opacity-70 transition-opacity hover:opacity-100">
-                Home
-              </Link>
-              <Link href="/products" className="text-sm opacity-70 transition-opacity hover:opacity-100">
-                Products
-              </Link>
-              <Link href="/contact" className="text-sm opacity-70 transition-opacity hover:opacity-100">
-                Contact
-              </Link>
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm opacity-70 transition-opacity hover:opacity-100"
+                >
+                  {link.label}
+                </Link>
+              ))}
             </nav>
           </div>
 
           {/* Hours */}
           <div>
             <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider opacity-60">
-              Working Hours
+              {t(storeConfig.ui.workingHours, locale)}
             </h3>
             <div className="flex flex-col gap-2">
               {storeConfig.hours.map((schedule) => (
-                <div key={schedule.day} className="flex items-center justify-between text-sm">
-                  <span className="opacity-70">{schedule.day}</span>
-                  <span className="font-medium">{schedule.time}</span>
+                <div
+                  key={schedule.day.en}
+                  className="flex items-center justify-between text-sm"
+                >
+                  <span className="opacity-70">{t(schedule.day, locale)}</span>
+                  <span className="font-medium">{t(schedule.time, locale)}</span>
                 </div>
               ))}
             </div>
@@ -60,7 +74,8 @@ export function SiteFooter() {
         {/* Social + Copyright */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-primary-foreground/10 pt-8 md:flex-row">
           <p className="text-sm opacity-50">
-            {new Date().getFullYear()} {storeConfig.name}. All rights reserved.
+            {new Date().getFullYear()} {t(storeConfig.name, locale)}.{" "}
+            {t(storeConfig.ui.allRightsReserved, locale)}.
           </p>
           <div className="flex items-center gap-4">
             {storeConfig.social.instagram && (
