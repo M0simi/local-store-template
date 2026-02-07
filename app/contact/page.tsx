@@ -14,11 +14,11 @@ function ContactInfoCard({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex gap-4">
+    <div className="flex items-start gap-4">
       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
         {icon}
       </div>
-      <div>
+      <div className="min-w-0">
         <h3 className="font-semibold text-foreground">{title}</h3>
         <div className="mt-1 text-sm leading-relaxed text-muted-foreground">
           {children}
@@ -30,6 +30,7 @@ function ContactInfoCard({
 
 export default function ContactPage() {
   const { locale } = useLanguage()
+  const isEn = locale === "en"
   const whatsappUrl = `https://wa.me/${storeConfig.whatsapp}?text=${encodeURIComponent(t(storeConfig.whatsappMessage, locale))}`
 
   return (
@@ -37,10 +38,14 @@ export default function ContactPage() {
       {/* Page Header */}
       <section className="border-b border-border bg-secondary py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <span className="text-sm font-medium uppercase tracking-wider text-primary">
+          <span
+            className={`text-sm font-medium text-primary ${isEn ? "uppercase tracking-wider" : ""}`}
+          >
             {t(storeConfig.ui.getInTouch, locale)}
           </span>
-          <h1 className="mt-2 font-serif text-3xl text-foreground md:text-4xl lg:text-5xl">
+          <h1
+            className={`mt-2 text-3xl text-foreground md:text-4xl lg:text-5xl ${isEn ? "font-serif" : "font-sans font-bold"}`}
+          >
             {t(storeConfig.ui.contactUs, locale)}
           </h1>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
@@ -53,7 +58,7 @@ export default function ContactPage() {
       <section className="py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-4 md:px-6">
           <div className="grid gap-10 lg:grid-cols-2">
-            {/* Left: Contact Info */}
+            {/* Contact Info */}
             <div className="flex flex-col gap-8">
               <ContactInfoCard
                 title={t(storeConfig.ui.address, locale)}
@@ -129,12 +134,12 @@ export default function ContactPage() {
                   {storeConfig.hours.map((schedule) => (
                     <div
                       key={schedule.day.en}
-                      className="flex items-center justify-between text-sm"
+                      className="flex items-center justify-between gap-4 text-sm"
                     >
                       <span className="text-muted-foreground">
                         {t(schedule.day, locale)}
                       </span>
-                      <span className="font-medium text-foreground">
+                      <span className="shrink-0 font-medium text-foreground" dir="ltr">
                         {t(schedule.time, locale)}
                       </span>
                     </div>
@@ -143,7 +148,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Right: Map */}
+            {/* Map */}
             <div className="flex flex-col gap-4">
               <div className="aspect-square w-full overflow-hidden rounded-xl border border-border lg:aspect-auto lg:h-full lg:min-h-[480px]">
                 <iframe

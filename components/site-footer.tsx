@@ -6,6 +6,7 @@ import { useLanguage } from "@/lib/language-context"
 
 export function SiteFooter() {
   const { locale } = useLanguage()
+  const isEn = locale === "en"
 
   const navLinks = [
     { href: "/", label: t(storeConfig.ui.home, locale) },
@@ -25,7 +26,7 @@ export function SiteFooter() {
                   {t(storeConfig.name, locale).charAt(0)}
                 </span>
               </div>
-              <span className="font-serif text-xl">
+              <span className={`text-xl ${isEn ? "font-serif" : "font-sans font-bold"}`}>
                 {t(storeConfig.name, locale)}
               </span>
             </Link>
@@ -36,7 +37,9 @@ export function SiteFooter() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider opacity-60">
+            <h3
+              className={`mb-4 text-sm font-semibold opacity-60 ${isEn ? "uppercase tracking-wider" : ""}`}
+            >
               {t(storeConfig.ui.quickLinks, locale)}
             </h3>
             <nav className="flex flex-col gap-2" aria-label="Footer navigation">
@@ -54,17 +57,21 @@ export function SiteFooter() {
 
           {/* Hours */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider opacity-60">
+            <h3
+              className={`mb-4 text-sm font-semibold opacity-60 ${isEn ? "uppercase tracking-wider" : ""}`}
+            >
               {t(storeConfig.ui.workingHours, locale)}
             </h3>
             <div className="flex flex-col gap-2">
               {storeConfig.hours.map((schedule) => (
                 <div
                   key={schedule.day.en}
-                  className="flex items-center justify-between text-sm"
+                  className="flex items-center justify-between gap-4 text-sm"
                 >
                   <span className="opacity-70">{t(schedule.day, locale)}</span>
-                  <span className="font-medium">{t(schedule.time, locale)}</span>
+                  <span className="shrink-0 font-medium" dir="ltr">
+                    {t(schedule.time, locale)}
+                  </span>
                 </div>
               ))}
             </div>

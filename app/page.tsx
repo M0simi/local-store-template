@@ -26,6 +26,7 @@ function ArrowIcon({ className }: { className?: string }) {
 
 function HeroSection() {
   const { locale } = useLanguage()
+  const isEn = locale === "en"
 
   return (
     <section className="relative overflow-hidden">
@@ -40,10 +41,14 @@ function HeroSection() {
         <div className="absolute inset-0 bg-foreground/60" />
       </div>
       <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 py-24 text-center md:px-6 md:py-36 lg:py-44">
-        <span className="mb-4 inline-block rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-primary-foreground backdrop-blur-sm">
+        <span
+          className={`mb-4 inline-block rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-4 py-1.5 text-xs font-medium text-primary-foreground backdrop-blur-sm ${isEn ? "uppercase tracking-widest" : ""}`}
+        >
           {t(storeConfig.tagline, locale)}
         </span>
-        <h1 className="max-w-3xl text-balance font-serif text-4xl text-primary-foreground md:text-5xl lg:text-6xl">
+        <h1
+          className={`max-w-3xl text-balance text-4xl text-primary-foreground md:text-5xl lg:text-6xl ${isEn ? "font-serif" : "font-sans font-bold"}`}
+        >
           {t(storeConfig.name, locale)}
         </h1>
         <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-primary-foreground/80 md:text-lg">
@@ -100,6 +105,7 @@ function FeaturesSection() {
 
 function PopularProductsSection() {
   const { locale } = useLanguage()
+  const isEn = locale === "en"
   const popular = storeConfig.products
     .filter((p) => p.badge.en === "Popular")
     .slice(0, 3)
@@ -109,10 +115,14 @@ function PopularProductsSection() {
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <span className="text-sm font-medium uppercase tracking-wider text-primary">
+            <span
+              className={`text-sm font-medium text-primary ${isEn ? "uppercase tracking-wider" : ""}`}
+            >
               {t(storeConfig.ui.favorites, locale)}
             </span>
-            <h2 className="mt-1 font-serif text-3xl text-foreground md:text-4xl">
+            <h2
+              className={`mt-1 text-3xl text-foreground md:text-4xl ${isEn ? "font-serif" : "font-sans font-bold"}`}
+            >
               {t(storeConfig.ui.popularPicks, locale)}
             </h2>
           </div>
@@ -143,8 +153,8 @@ function PopularProductsSection() {
               key={product.name.en}
               className="group rounded-xl border border-border bg-card p-6 transition-shadow hover:shadow-md"
             >
-              <div className="mb-4 flex items-start justify-between">
-                <div>
+              <div className="mb-4 flex items-start justify-between gap-3">
+                <div className="min-w-0">
                   <h3 className="font-semibold text-card-foreground">
                     {t(product.name, locale)}
                   </h3>
@@ -153,22 +163,22 @@ function PopularProductsSection() {
                   </p>
                 </div>
                 {t(product.badge, locale) && (
-                  <span className="ms-3 shrink-0 rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium text-accent-foreground">
+                  <span className="shrink-0 rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium text-accent-foreground">
                     {t(product.badge, locale)}
                   </span>
                 )}
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-xl font-bold text-foreground">
-                  {locale === "ar"
-                    ? `${product.price.toFixed(2)} ${t(storeConfig.currency, locale)}`
-                    : `${t(storeConfig.currency, locale)}${product.price.toFixed(2)}`}
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xl font-bold text-foreground" dir="ltr">
+                  {isEn
+                    ? `${t(storeConfig.currency, locale)}${product.price.toFixed(2)}`
+                    : `${product.price.toFixed(2)} ${t(storeConfig.currency, locale)}`}
                 </span>
                 <a
                   href={`https://wa.me/${storeConfig.whatsapp}?text=${encodeURIComponent(`${t(storeConfig.ui.interestedIn, locale)} ${t(product.name, locale)}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                  className="shrink-0 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
                 >
                   {t(storeConfig.ui.orderWhatsApp, locale)}
                 </a>
@@ -183,12 +193,15 @@ function PopularProductsSection() {
 
 function CTASection() {
   const { locale } = useLanguage()
+  const isEn = locale === "en"
   const whatsappUrl = `https://wa.me/${storeConfig.whatsapp}?text=${encodeURIComponent(t(storeConfig.whatsappMessage, locale))}`
 
   return (
     <section className="bg-primary py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-4 text-center md:px-6">
-        <h2 className="font-serif text-3xl text-primary-foreground md:text-4xl">
+        <h2
+          className={`text-3xl text-primary-foreground md:text-4xl ${isEn ? "font-serif" : "font-sans font-bold"}`}
+        >
           {t(storeConfig.ui.readyToOrder, locale)}
         </h2>
         <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-primary-foreground/80">

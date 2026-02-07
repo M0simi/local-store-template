@@ -11,6 +11,7 @@ export function SiteHeader() {
   const pathname = usePathname()
   const { locale, toggleLocale } = useLanguage()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const isEn = locale === "en"
 
   const navLinks = [
     { href: "/", label: t(storeConfig.ui.home, locale) },
@@ -28,7 +29,7 @@ export function SiteHeader() {
               {t(storeConfig.name, locale).charAt(0)}
             </span>
           </div>
-          <span className="font-serif text-xl text-foreground">
+          <span className={`text-xl text-foreground ${isEn ? "font-serif" : "font-sans font-bold"}`}>
             {t(storeConfig.name, locale)}
           </span>
         </Link>
